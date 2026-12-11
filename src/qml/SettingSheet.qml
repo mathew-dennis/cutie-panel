@@ -515,6 +515,8 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 14
+                        width: parent.width - 16
+                        elide: Text.ElideRight
                         text: bText
                         font.pixelSize: 12
                         horizontalAlignment: Text.AlignHCenter
