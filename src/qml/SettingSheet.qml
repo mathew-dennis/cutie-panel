@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 import Cutie
+import Cutie.Bluetooth
 import Cutie.Modem
 import Cutie.Networking
 import Cutie.Store
@@ -15,6 +16,8 @@ Item {
     property alias containerOpacity: settingContainer.opacity
     property string wifiIcon: "image://icon/network-wireless-offline-symbolic"
     property string primaryModemIcon: "image://icon/network-cellular-offline-symbolic"
+    property string bluetoothIcon: "image://icon/bluetooth-disabled-symbolic"
+    property bool bluetoothVisible: false
 
     function setBrightness(value) {
         let data = quickStore.data;
@@ -174,6 +177,45 @@ Item {
         }
     }
 
+    function bluetoothChangeHandler() {
+        let index = -1;
+        for (let i = 0; i < settingsModel.count; i++) {
+            if (settingsModel.get(i).tText == qsTr("Bluetooth"))
+                index = i;
+        }
+
+        settingSheet.bluetoothVisible = CutieBluetoothSettings.available
+            && CutieBluetoothSettings.powered;
+
+        if (!CutieBluetoothSettings.available) {
+            if (index >= 0)
+                settingsModel.remove(index);
+            return;
+        }
+
+        let names = CutieBluetoothSettings.connectedNames;
+        let icon = CutieBluetoothSettings.powered
+            ? "image://icon/bluetooth-active-symbolic"
+            : "image://icon/bluetooth-disabled-symbolic";
+        let text = !CutieBluetoothSettings.powered ? qsTr("Off")
+            : names.length == 0 ? qsTr("On")
+            : names.length == 1 ? names[0]
+            : qsTr("%1 devices").arg(names.length);
+
+        if (index < 0) {
+            settingsModel.append({
+                tText: qsTr("Bluetooth"),
+                bText: text,
+                icon: icon
+            });
+        } else {
+            let btn = settingsModel.get(index);
+            btn.bText = text;
+            btn.icon = icon;
+        }
+        settingSheet.bluetoothIcon = icon;
+    }
+
     function wirelessDataChangeHandler(wData) {
         for (let i = 0; i < settingsModel.count; i++) {
             let btn = settingsModel.get(i)
@@ -245,6 +287,11 @@ Item {
         let modems = CutieModemSettings.modems;
         modemsChangeHandler(modems);
         CutieModemSettings.modemsChanged.connect(modemsChangeHandler);
+
+        bluetoothChangeHandler();
+        CutieBluetoothSettings.availableChanged.connect(bluetoothChangeHandler);
+        CutieBluetoothSettings.poweredChanged.connect(bluetoothChangeHandler);
+        CutieBluetoothSettings.connectedNamesChanged.connect(bluetoothChangeHandler);
     }
 
     function setSettingContainerY(y) {

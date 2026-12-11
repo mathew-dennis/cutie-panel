@@ -21,6 +21,27 @@ Item {
     }
 
     Image {
+        id: imageBt
+        anchors.right: image1.left
+        anchors.rightMargin: settingSheet.bluetoothVisible ? 4 : 0
+        anchors.verticalCenter: parent.verticalCenter
+        width: settingSheet.bluetoothVisible ? 13 : 0
+        height: 13
+        source: settingSheet.bluetoothIcon
+        sourceSize.height: 128
+        sourceSize.width: 128
+        fillMode: Image.PreserveAspectFit
+        visible: false
+    }
+
+    OpacityMask {
+        anchors.fill: imageBt
+        source: maskRect2
+        maskSource: imageBt
+        visible: settingSheet.bluetoothVisible
+    }
+
+    Image {
         id: image1
         anchors.right: image2.left
         anchors.rightMargin: 4
