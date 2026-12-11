@@ -8,7 +8,7 @@ import Qt5Compat.GraphicalEffects
 Item {
 	id: lockscreen
     visible: true
-    width: Screen.width
+    width: Screen.width + 1
     height: Screen.height + 1
 
 	CutieScreenLock {

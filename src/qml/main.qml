@@ -5,7 +5,7 @@ import Cutie.Volume
 Item {
 	id: settingsState
 
-	width: Screen.width
+	width: Screen.width + 1
 	height: Screen.height + 1
     property bool ignoreRelease: false
 
