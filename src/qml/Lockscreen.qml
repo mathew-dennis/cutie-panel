@@ -106,14 +106,14 @@ Item {
 
     Image {
         id: wallpaper
-		width: Screen.width
+		width: lockscreen.width
 		height: Screen.height
         source: "file:/" + Atmosphere.path + "/wallpaper.jpg"
         fillMode: Image.PreserveAspectCrop
     }
 
 	ParticleEffects {
-		width: Screen.width
+		width: lockscreen.width
 		height: Screen.height
 		effect: Atmosphere.particleEffects
 		sprite: Atmosphere.particleSprite(Atmosphere.particleEffects)
