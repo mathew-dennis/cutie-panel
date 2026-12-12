@@ -184,8 +184,7 @@ Item {
                 index = i;
         }
 
-        settingSheet.bluetoothVisible = CutieBluetoothSettings.available
-            && CutieBluetoothSettings.powered;
+        settingSheet.bluetoothVisible = CutieBluetoothSettings.available;
 
         if (!CutieBluetoothSettings.available) {
             if (index >= 0)
