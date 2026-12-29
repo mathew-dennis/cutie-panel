@@ -190,7 +190,22 @@ Item {
 			opacity: 1/3
         }
     }
-
+	
+    // --- Lockscreen charging text -----------------------------------------
+    CutieLabel {
+		id: chargingStatus
+		visible: !authOverlay.visible && batteryStatus && batteryStatus.State === 1
+		text: visible ? qsTr("Charging %1%").arg(Math.floor(batteryStatus.Percentage)) : ""
+		font.pixelSize: 16
+		font.weight: Font.Medium
+		opacity: 0.9
+		anchors {
+			horizontalCenter: parent.horizontalCenter
+			bottom: parent.bottom
+			bottomMargin: 48
+		}
+	}
+	
 	// --- Authentication sheet -----------------------------------------
 	Rectangle {
 		id: authOverlay
